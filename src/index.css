@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", ui-rounded, system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-hand: "Caveat", cursive, sans-serif;
+
+  --color-forest: #1e3b2f;
+  --color-olive: #7f8c6a;
+  --color-olive-deep: #4e593e;
+  --color-peach: #c8b48a;
+  --color-paper: #f5f0e6;
+  --color-paper-light: #fbf8f1;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #f5f0e6;
+    color: #1e3b2f;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Subtle Notebook Graph Paper Grid via CSS linear-gradient */
+.notebook-grid {
+  background-color: #f5f0e6;
+  background-image:
+    linear-gradient(to right, rgba(127, 140, 106, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(127, 140, 106, 0.14) 1px, transparent 1px),
+    linear-gradient(to right, rgba(127, 140, 106, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(127, 140, 106, 0.07) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+  background-position: -1px -1px;
+}
+
+/* Organic hand-drawn paper border & tactile offset shadow */
+.sketch-card {
+  background-color: #fbf8f1;
+  border: 2px solid #1e3b2f;
+  border-radius: 18px 22px 19px 24px / 22px 18px 24px 19px;
+  box-shadow: 4px 5px 0px #1e3b2f;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sketch-card-hover:hover {
+  transform: translate(-2px, -3px);
+  box-shadow: 7px 8px 0px #1e3b2f;
+}
+
+.sketch-card-soft {
+  background-color: #fbf8f1;
+  border: 1.5px solid rgba(30, 59, 47, 0.28);
+  border-radius: 16px 20px 17px 21px / 20px 16px 21px 17px;
+  box-shadow: 3px 4px 0px rgba(30, 59, 47, 0.14);
+}
+
+.sketch-btn-primary {
+  background-color: #1e3b2f;
+  color: #f5f0e6;
+  border: 2px solid #1e3b2f;
+  border-radius: 14px 18px 15px 17px / 17px 14px 18px 15px;
+  box-shadow: 3px 4px 0px #7f8c6a;
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 160ms ease;
+}
+
+.sketch-btn-primary:hover {
+  transform: translate(-1.5px, -2px);
+  box-shadow: 5px 6px 0px #7f8c6a;
+  background-color: #254839;
+}
+
+.sketch-btn-primary:active {
+  transform: translate(1.5px, 2px);
+  box-shadow: 1.5px 2px 0px #7f8c6a;
+}
+
+.sketch-btn-secondary {
+  background-color: #fbf8f1;
+  color: #1e3b2f;
+  border: 2px solid #1e3b2f;
+  border-radius: 16px 14px 18px 15px / 15px 17px 14px 16px;
+  box-shadow: 3px 4px 0px #c8b48a;
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 160ms ease;
+}
+
+.sketch-btn-secondary:hover {
+  transform: translate(-1.5px, -2px);
+  box-shadow: 5px 6px 0px #c8b48a;
+  background-color: #f5f0e6;
+}
+
+.sketch-btn-secondary:active {
+  transform: translate(1.5px, 2px);
+  box-shadow: 1.5px 2px 0px #c8b48a;
+}
+
+/* Sticky Note Accent Surface */
+.sticky-note {
+  background-color: #eee2c7;
+  border: 1.5px solid #1e3b2f;
+  border-radius: 6px 16px 8px 14px / 14px 8px 16px 6px;
+  box-shadow: 4px 5px 0px rgba(30, 59, 47, 0.22);
+}
+
+/* Animated hand-drawn nav underline */
+.nav-sketch-link {
+  position: relative;
+}
+
+.nav-sketch-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 3px;
+  background-color: #c8b48a;
+  border-radius: 999px;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-sketch-link:hover::after,
+.nav-sketch-link.active::after {
+  transform: scaleX(1);
+}
+
+/* Subtle floating doodle animations */
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(2deg);
+  }
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(5px) rotate(-2.5deg);
+  }
+}
+
+.animate-float-gentle {
+  animation: float-gentle 5.5s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 6.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float-gentle,
+  .animate-float-slow {
+    animation: none;
+  }
+  .sketch-card,
+  .sketch-btn-primary,
+  .sketch-btn-secondary,
+  .nav-sketch-link::after {
+    transition: none;
+  }
+}
+
+/* Print styling for Download CV modal */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #cv-printable-sheet,
+  #cv-printable-sheet * {
+    visibility: visible;
+  }
+  #cv-printable-sheet {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    box-shadow: none !important;
+    border: none !important;
+    background: #ffffff !important;
+  }
+}
